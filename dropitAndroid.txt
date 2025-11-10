@@ -1,0 +1,206 @@
+package dropitAndroid;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+import Rachit.Appium.Utils.WaitUtils;
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+
+public class ScheduleOrder {
+
+	AndroidDriver driver;
+	WaitUtils WaitUtils;
+	
+	public ScheduleOrder(AndroidDriver driver)
+	{
+		this.driver=driver;
+		PageFactory.initElements(new AppiumFieldDecorator(driver), this);
+		 WaitUtils = new WaitUtils(driver, 20);
+	}
+	
+	//Click Schedule order
+	//android.view.View[@content-desc="Schedule now"]
+	@AndroidFindBy(xpath = "//android.view.View[@content-desc=\"Schedule now\"]")
+	private WebElement ClickScheduleOrder;
+	
+	//Click Select time
+	//android.widget.ImageView[@content-desc="Select time"]
+	@AndroidFindBy(xpath = "//android.widget.ImageView[@content-desc=\"Select time\"]")
+	private WebElement ClickSelectTime;
+	
+	//Click Switch to input mode
+	//android.widget.Button[@content-desc="Switch to text input mode"]
+	@AndroidFindBy(xpath = "//android.widget.Button[@content-desc=\"Switch to text input mode\"]")
+	private WebElement ClickSwitchTo;
+	
+	//Click on hrs
+	//android.widget.EditText[@index="1"]
+	@AndroidFindBy(xpath = "//android.widget.EditText[@index=\"1\"]")
+	private WebElement ClickHrs;
+	
+	//Click Min
+	//android.widget.EditText[@index="2"]
+	@AndroidFindBy(xpath = "//android.widget.EditText[@index=\"2\"]")
+	private WebElement ClickMin;
+	
+	//Click on AM
+	//android.widget.RadioButton[@content-desc="AM"]
+	@AndroidFindBy(xpath = "//android.widget.RadioButton[@content-desc=\"AM\"]")
+	private WebElement ClickAM;
+	
+	//Click PM
+	//android.widget.RadioButton[@content-desc="PM"]
+	@AndroidFindBy(xpath = "//android.widget.RadioButton[@content-desc=\"PM\"]")
+	private WebElement ClickPM;
+	
+	//android.widget.Button[@content-desc="Cancel"]
+	@AndroidFindBy(xpath = "//android.widget.Button[@content-desc=\"Cancel\"]")
+	private WebElement ClickCancel;
+	
+	//Click OK
+	//android.widget.Button[@content-desc="OK"]
+	@AndroidFindBy(xpath = "//android.widget.Button[@content-desc=\"OK\"]")
+	private WebElement ClickOk;
+	
+	//Click Confirm & Select Location
+	//android.view.View[@content-desc="Confirm & select locations"]
+	@AndroidFindBy(xpath = "//android.view.View[@content-desc=\"Confirm & select locations\"]")
+	private WebElement ConfirmAndSelectLocation;
+	
+	@AndroidFindBy(xpath = "//android.widget.EditText")
+	private WebElement DropAddress;
+	
+	@AndroidFindBy(xpath = "//android.view.View[contains(@content-desc, 'Work')]")
+	private WebElement WorkAddress;
+	
+	public void ClickScheduleOrder()
+	{
+		WaitUtils.waitForVisibility(ClickScheduleOrder);
+		ClickScheduleOrder.click();
+	}
+	
+	public void ClickSelectTime()
+	{
+		WaitUtils.waitForVisibility(ClickSelectTime);
+		ClickSelectTime.click();
+	}
+	
+	public void ClickSwitchTo()
+	{
+		WaitUtils.waitForVisibility(ClickSwitchTo);
+		ClickSwitchTo.click();
+	}
+	
+	String HrsText;
+	int IntHrs;
+	public String MinText;
+	String Strhrs;
+	
+	public void ClickHrs()
+	{
+		WaitUtils.waitForVisibility(ClickHrs);
+		HrsText=ClickHrs.getText();
+		System.out.println("StringHRS: " + HrsText);
+		IntHrs=Integer.valueOf(HrsText);
+		System.out.println("IntHrs: " + IntHrs);
+//		ClickHrs.click();
+	}
+	
+	
+	public void ClickMin()
+	{
+	    WaitUtils.waitForVisibility(ClickMin);
+	    MinText = ClickMin.getText();                   // existing minute as string
+	    System.out.println("StringMin: " + MinText);
+
+	   int IntMin = Integer.valueOf(MinText);              // convert to int
+	    System.out.println("IntMin: " + IntMin);
+
+	    int newMin = IntMin + 35;                       // add 30 minutes
+
+	    if (newMin < 59) {                              // your condition
+	        // update only minutes
+	      String  StrMin = String.valueOf(newMin);
+
+	        ClickMin.click();
+	        ClickMin.clear();
+	        ClickMin.sendKeys(StrMin);
+	    }
+	    else {
+	        // update only hours
+	        IntHrs = IntHrs + 1;                        // increase hour
+	        Strhrs = String.valueOf(IntHrs);
+
+	        ClickHrs.click();
+	        ClickHrs.clear();
+	        ClickHrs.sendKeys(Strhrs);
+	    }
+	}
+
+	
+	public void ClickAM()
+	{
+		WaitUtils.waitForVisibility(ClickAM);
+		ClickAM.click();
+	}
+	
+	public void ClickPM()
+	{
+		WaitUtils.waitForVisibility(ClickPM);
+		ClickPM.click();
+	}
+	
+	public void ClickCancel()
+	{
+		WaitUtils.waitForVisibility(ClickCancel);
+		ClickCancel.click();
+	}
+	
+	public void ClickOk()
+	{
+		WaitUtils.waitForVisibility(ClickOk);
+		ClickOk.click();
+	}
+
+	public void ConfirmAndSelectLocation()
+	{
+		WaitUtils.waitForVisibility(ConfirmAndSelectLocation);
+		ConfirmAndSelectLocation.click();
+	}
+	
+	public void DropAddress()
+	{
+		WaitUtils.waitForVisibility(DropAddress);
+		DropAddress.click();
+	}
+	
+	public void OfficeAddress()
+	{
+		WaitUtils.waitForVisibility(WorkAddress);
+		WorkAddress.click();
+	}
+	
+}
+
+
+
+=======================Call===============================
+
+ @Test
+    public void ScheduleOrder() {
+    	ScheduleOrder=new ScheduleOrder(driver);
+    	ScrollUtils=new ScrollUtils(driver);
+    	ScrollUtils.scrollToBottomAndroid();
+    	ScheduleOrder.ClickScheduleOrder();
+    	ScheduleOrder.ClickSelectTime();
+    	ScheduleOrder.ClickSwitchTo();
+    	ScheduleOrder.ClickHrs();
+    	ScheduleOrder.ClickMin();
+    	ScheduleOrder.ClickOk();
+    	ScheduleOrder.ConfirmAndSelectLocation();
+    	ScheduleOrder.DropAddress();
+    	ScrollUtils.swipeUpFromMiddle();
+    	ScheduleOrder.OfficeAddress();
+    }
